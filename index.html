@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anushka Thakur — AI systems for small business ops</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b3558;
+    --blue:#006bff;
+    --slate:#476788;
+    --mist:#a6bbd1;
+    --cloud:#f8f9fb;
+    --paper:#ffffff;
+    --pebble:#f0f3f8;
+    --pebble-blue:#e6f0ff;
+    --hairline:#d4e0ed;
+    --magenta:#e55cff;
+    --cyan:#0099ff;
+    --cobalt:#004eba;
+    --shadow-sm: rgba(71,103,136,.04) 0px 4px 5px 0px, rgba(71,103,136,.03) 0px 4px 10px 0px, rgba(71,103,136,.05) 0px 10px 20px 0px;
+    --shadow-md: rgba(71,103,136,.04) 0px 4px 5px 0px, rgba(71,103,136,.03) 0px 8px 15px 0px, rgba(71,103,136,.08) 0px 30px 50px 0px;
+    --shadow-btn: rgba(71,103,136,.04) 0px 4px 5px 0px, rgba(71,103,136,.03) 0px 8px 15px 0px, rgba(71,103,136,.06) 0px 15px 30px 0px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cloud);
+    color:var(--ink);
+    font-family:'Manrope', ui-sans-serif, system-ui, sans-serif;
+    line-height:1.5;
+  }
+  h1,h2,h3{
+    font-family:'Manrope', sans-serif;
+    margin:0;
+    font-weight:700;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+  }
+  a{color:inherit;}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px;}
+  .eyebrow{
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--slate);
+  }
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50; height:64px;
+    background:rgba(248,249,251,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--hairline);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .brand{font-weight:800;font-size:19px;color:var(--ink);}
+  .navlinks{display:flex;gap:28px;font-size:14px;font-weight:500;}
+  .navlinks a{text-decoration:none;color:var(--ink);}
+  .navlinks a:hover{color:var(--blue);}
+  .navlinks a:focus-visible, a:focus-visible{outline:2px solid var(--blue);outline-offset:3px;}
+
+  /* BUTTONS */
+  .btn{
+    font-size:16px; font-weight:600; letter-spacing:0;
+    padding:12px 22px; border-radius:8px; text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    transition:transform .15s ease, box-shadow .15s ease; border:none; cursor:pointer;
+  }
+  .btn-primary{background:var(--blue);color:#ffffff; box-shadow:var(--shadow-btn);}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-dark{background:var(--ink);color:#ffffff;}
+  .btn-dark:hover{transform:translateY(-2px);}
+  .btn-ghost{border:1px solid var(--hairline); color:var(--ink); background:transparent;}
+  .btn-ghost:hover{border-color:var(--ink);}
+
+  /* HERO */
+  header.hero{padding:64px 0 72px;}
+  .hero-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center;
+  }
+  .hero h1{font-size:clamp(32px,4.4vw,50px);line-height:1.15;}
+  .hero p.lede{font-size:18px;color:var(--slate);max-width:480px;margin-top:18px;}
+  .cta-row{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap;}
+
+  /* DEMO WIDGET */
+  .demo-wrap{position:relative;}
+  .demo-blob{
+    position:absolute; width:280px; height:280px; border-radius:50%;
+    background:var(--cyan); filter:blur(60px); opacity:.35; z-index:0;
+    top:-40px; right:-40px;
+  }
+  .demo-blob.two{background:var(--magenta); top:auto; bottom:-50px; left:-50px; right:auto;}
+  .demo-card{
+    position:relative; z-index:1;
+    background:var(--paper); border-radius:16px; box-shadow:var(--shadow-md);
+    padding:20px; display:flex; flex-direction:column; gap:14px;
+  }
+  .demo-head{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+  .demo-title{display:flex; align-items:center; gap:10px; font-weight:700; font-size:15px;}
+  .demo-dot{width:9px;height:9px;border-radius:50%;background:#22c55e;display:inline-block;}
+  .demo-toggle{display:flex; gap:6px; background:var(--pebble); padding:4px; border-radius:9999px;}
+  .demo-toggle button{
+    border:none; background:transparent; padding:6px 14px; border-radius:9999px; font-size:13px; font-weight:600;
+    color:var(--slate); cursor:pointer; transition:background .15s ease, color .15s ease;
+  }
+  .demo-toggle button.active{background:var(--paper); color:var(--blue); box-shadow:var(--shadow-sm);}
+  .demo-log{
+    height:220px; overflow-y:auto; display:flex; flex-direction:column; gap:10px;
+    padding:6px 2px; scrollbar-width:thin;
+  }
+  .msg{max-width:85%; padding:10px 14px; border-radius:12px; font-size:14px; line-height:1.45;}
+  .msg.bot{background:var(--pebble); color:var(--ink); align-self:flex-start; border-bottom-left-radius:4px;}
+  .msg.user{background:var(--blue); color:#fff; align-self:flex-end; border-bottom-right-radius:4px;}
+  .chips{display:flex; flex-wrap:wrap; gap:6px;}
+  .chip-btn{
+    border:1px solid var(--hairline); background:var(--paper); color:var(--ink);
+    font-size:12.5px; font-weight:500; padding:6px 12px; border-radius:9999px; cursor:pointer;
+    transition:border-color .15s ease, color .15s ease;
+  }
+  .chip-btn:hover{border-color:var(--blue); color:var(--blue);}
+  .demo-input-row{display:flex; gap:8px;}
+  .demo-input-row input{
+    flex:1; border:1px solid var(--hairline); background:var(--pebble); border-radius:8px;
+    padding:11px 14px; font-size:14px; font-family:inherit; color:var(--ink); outline:none;
+  }
+  .demo-input-row input:focus{border-color:var(--blue);}
+  .demo-input-row button{
+    background:var(--blue); color:#fff; border:none; border-radius:8px; padding:0 18px; font-weight:600;
+    font-size:14px; cursor:pointer;
+  }
+  .demo-foot{font-size:12.5px; color:var(--slate); line-height:1.5; padding-top:2px; border-top:1px solid var(--hairline); margin-top:2px;}
+  .demo-foot a{color:var(--blue); font-weight:600; text-decoration:none;}
+  .demo-foot a:hover{text-decoration:underline;}
+
+  section{padding:64px 0;}
+  .section-head{margin-bottom:40px; max-width:640px;}
+  .section-head h2{font-size:clamp(26px,3.2vw,38px); margin-top:8px;}
+
+  /* LEDGER (services) */
+  .ledger{border-top:1px solid var(--hairline); border-bottom:1px solid var(--hairline);}
+  .ledger-row{
+    display:grid; grid-template-columns: 1fr 1.6fr 1fr; gap:20px;
+    padding:20px 0; border-bottom:1px solid var(--hairline); align-items:baseline;
+  }
+  .ledger-row:last-child{border-bottom:none;}
+  .ledger-row .item{font-weight:700; font-size:18px;}
+  .ledger-row .desc{color:var(--slate); font-size:14.5px;}
+  .ledger-row .stat{font-size:14px; text-align:right; color:var(--cobalt); font-weight:600;}
+  .ledger-head{display:grid; grid-template-columns:1fr 1.6fr 1fr; gap:20px; padding-bottom:10px; font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--slate);}
+  .ledger-head .stat{text-align:right;}
+
+  /* PROJECTS */
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px;}
+  .card{
+    background:var(--paper); border:1px solid var(--hairline); border-radius:16px; padding:22px;
+    display:flex; flex-direction:column; gap:12px; transition:box-shadow .15s ease, transform .15s ease;
+  }
+  .card:hover{box-shadow:var(--shadow-sm); transform:translateY(-3px);}
+  .card .tag{align-self:flex-start; font-size:11px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; background:var(--pebble-blue); color:var(--cobalt); padding:4px 10px; border-radius:9999px;}
+  .card h3{font-size:18px;}
+  .card p{color:var(--slate); font-size:14px; margin:0;}
+  .chips-row{display:flex; flex-wrap:wrap; gap:6px; margin-top:auto;}
+  .chip{font-size:11px; border:1px solid var(--hairline); padding:3px 10px; border-radius:9999px; color:var(--slate);}
+  .card .result{font-size:13px; color:var(--cobalt); font-weight:700;}
+  .card a.link{font-size:12.5px; text-decoration:underline; color:var(--blue); font-weight:600;}
+
+  /* PROCESS */
+  .process{display:grid; grid-template-columns:repeat(3,1fr); gap:0;}
+  .p-step{padding:26px; border-left:1px solid var(--hairline);}
+  .p-step:first-child{border-left:none;}
+  .p-num{color:var(--blue); font-size:13px; font-weight:700;}
+  .p-step h3{font-size:18px; margin-top:10px;}
+  .p-step p{color:var(--slate); font-size:14px;}
+
+  /* CONTACT */
+  .contact-band{background:var(--ink); color:#ffffff;}
+  .contact-band h2{color:#ffffff; font-size:clamp(24px,3vw,34px);}
+  .contact-band p{color:var(--mist); max-width:480px; margin-top:12px;}
+  footer{padding:32px 0; font-size:13px; color:var(--slate); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+  footer a{text-decoration:none; color:var(--ink); font-weight:600;}
+  footer a:hover{color:var(--blue);}
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .ledger-row, .ledger-head{grid-template-columns:1fr; gap:4px;}
+    .ledger-row .stat, .ledger-head .stat{text-align:left;}
+    .process{grid-template-columns:1fr;}
+    .p-step{border-left:none; border-top:1px solid var(--hairline);}
+    .p-step:first-child{border-top:none;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">Anushka Thakur</div>
+    <div class="navlinks">
+      <a href="#demo">Live demo</a>
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+    </div>
+    <a class="btn btn-primary" href="#contact" style="padding:9px 18px;font-size:14px;">Get a quote →</a>
+  </div>
+</nav>
+
+<header class="hero" id="demo">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">AI systems for small business operations</p>
+      <h1>I turn your team's busywork into a 4-second answer.</h1>
+      <p class="lede">I build AI assistants that search your company's documents, screen resumes, read invoices, and answer customer questions — so your team stops doing it by hand. Try the live demo on the right with your own kind of business.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#contact">Get a quote →</a>
+        <a class="btn btn-ghost" href="#work">See the work</a>
+      </div>
+    </div>
+    <div class="demo-wrap">
+      <div class="demo-blob"></div>
+      <div class="demo-blob two"></div>
+      <div class="demo-card">
+        <div class="demo-head">
+          <div class="demo-title"><span class="demo-dot"></span> Live demo — sample data</div>
+          <div class="demo-toggle" id="demoToggle">
+            <button data-niche="coaching" class="active">Coaching</button>
+            <button data-niche="salon">Salon</button>
+            <button data-niche="gym">Gym</button>
+          </div>
+        </div>
+        <div class="demo-log" id="demoLog"></div>
+        <div class="chips" id="demoChips"></div>
+        <div class="demo-input-row">
+          <input id="demoInput" type="text" placeholder="Ask a question..." />
+          <button id="demoSend">Send</button>
+        </div>
+        <div class="demo-foot">Runs on a small pre-loaded sample — nothing real yet. Connect your own fee sheet, price list, or FAQ and this becomes a live tool for your business. <a href="#contact">Get a quote →</a></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">What I build</p>
+      <h2>Five problems, five fixes.</h2>
+    </div>
+    <div class="ledger">
+      <div class="ledger-head"><span>Line item</span><span>What it replaces</span><span>Result</span></div>
+      <div class="ledger-row">
+        <div class="item">Knowledge Assistant</div>
+        <div class="desc">Employees digging through PDFs, handbooks, and shared drives for answers.</div>
+        <div class="stat">Answers in seconds</div>
+      </div>
+      <div class="ledger-row">
+        <div class="item">Resume Screener</div>
+        <div class="desc">HR manually reading hundreds of resumes per opening.</div>
+        <div class="stat">Top 10 in minutes</div>
+      </div>
+      <div class="ledger-row">
+        <div class="item">Sales Insight Layer</div>
+        <div class="desc">Dashboards that show numbers but never explain why they moved.</div>
+        <div class="stat">Plain-English "why"</div>
+      </div>
+      <div class="ledger-row">
+        <div class="item">Support Chatbot</div>
+        <div class="desc">Staff answering the same 20 customer questions all day.</div>
+        <div class="stat">Deflects repeat queries</div>
+      </div>
+      <div class="ledger-row">
+        <div class="item">Invoice Extractor</div>
+        <div class="desc">Someone typing invoice totals into a spreadsheet by hand.</div>
+        <div class="stat">Auto-logged &amp; dashboarded</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Case studies</p>
+      <h2>Built to be used, not just demoed.</h2>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">Flagship</span>
+        <h3>AI Knowledge Assistant</h3>
+        <p>A small team's HR policies, product docs, and handbooks became a chat box that answers instantly instead of a shared drive nobody searches.</p>
+        <p class="result">22 min → 4 sec average lookup time</p>
+        <div class="chips-row"><span class="chip">Ollama</span><span class="chip">LangChain</span><span class="chip">ChromaDB</span><span class="chip">Streamlit</span></div>
+        <a class="link" href="https://github.com/anushkathakur24/ai-knowledge-assistant" aria-label="View AI Knowledge Assistant on GitHub">View on GitHub →</a>
+      </div>
+      <div class="card">
+        <span class="tag">Concept</span>
+        <h3>Resume Screening AI</h3>
+        <p>Concept for uploading resumes and a job description to get back a ranked shortlist with skill gaps and a match score for each candidate. Not yet built.</p>
+        <p class="result">Concept — not yet built</p>
+        <div class="chips-row"><span class="chip">Python</span><span class="chip">OpenAI/Local LLM</span><span class="chip">Pandas</span></div>
+      </div>
+      <div class="card">
+        <span class="tag">Concept</span>
+        <h3>Sales Dashboard + AI Insights</h3>
+        <p>Concept for a Power BI dashboard that doesn't just show the drop — it writes the sentence explaining which region caused it. Not yet built.</p>
+        <p class="result">Concept — not yet built</p>
+        <div class="chips-row"><span class="chip">Power BI</span><span class="chip">SQL</span><span class="chip">Python</span></div>
+      </div>
+      <div class="card">
+        <span class="tag">Concept</span>
+        <h3>Customer Support Chatbot</h3>
+        <p>Concept for a chatbot trained on a business's actual FAQ so it answers exactly the way staff would, day or night. Not yet built.</p>
+        <p class="result">Concept — not yet built</p>
+        <div class="chips-row"><span class="chip">RAG</span><span class="chip">FAISS</span><span class="chip">Streamlit</span></div>
+      </div>
+      <div class="card">
+        <span class="tag">Concept</span>
+        <h3>Invoice Processing AI</h3>
+        <p>Concept for photographing or uploading an invoice so totals, GST, and dates land straight in a database and a live dashboard. Not yet built.</p>
+        <p class="result">Concept — not yet built</p>
+        <div class="chips-row"><span class="chip">OCR</span><span class="chip">Python</span><span class="chip">SQL</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">How it runs</p>
+      <h2>Three weeks, not three months.</h2>
+    </div>
+    <div class="process">
+      <div class="p-step">
+        <div class="p-num">01 — Week 1</div>
+        <h3>Diagnose</h3>
+        <p>A 20-min call to find the one task eating the most hours, and confirm it's solvable with AI.</p>
+      </div>
+      <div class="p-step">
+        <div class="p-num">02 — Week 2</div>
+        <h3>Build a working prototype</h3>
+        <p>A real, usable version — not a slide deck — built on your actual documents or data.</p>
+      </div>
+      <div class="p-step">
+        <div class="p-num">03 — Week 3</div>
+        <h3>Ship &amp; hand off</h3>
+        <p>Deployed where your team already works, with a short walkthrough and no lock-in.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-band" id="contact">
+  <div class="wrap" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px;">
+    <div>
+      <p class="eyebrow" style="color:var(--mist);">Get in touch</p>
+      <h2>Tell me the task you're tired of doing by hand.</h2>
+      <p>Free demo from your public info. Paid setup once you connect your real data — reply within a day.</p>
+    </div>
+    <a class="btn btn-primary" href="mailto:anushkthakur24@gmail.com?subject=Let%27s%20automate%20something">Email me →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+    <span>© <span id="year"></span> Anushka Thakur</span>
+    <span><a href="https://github.com/anushkathakur24" target="_blank" rel="noopener">GitHub</a> · <a href="https://linkedin.com/in/thakur-anushka" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:anushkthakur24@gmail.com">Email</a></span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  var DEMOS = {
+    coaching: {
+      greeting: "Hi! I can answer questions about this coaching institute's public info — try one below or type your own.",
+      suggested: ["What courses do you offer?", "What are the batch timings?", "Do you have weekend batches?", "What's the fee?"],
+      qa: [
+        {k:["course","courses","offer","program","programs","subject","subjects"], a:"We offer NEET, JEE Main & Advanced, and KCET foundation batches for grades 11–12, plus dedicated crash courses for droppers."},
+        {k:["timing","timings","batch","batches","schedule","time"], a:"Weekday batches run 4–7 PM, weekend batches 9 AM–1 PM. Repeater/dropper batches run mornings, 7–11 AM."},
+        {k:["weekend"], a:"Yes — weekend-only batches are available for students still in regular school, Saturday–Sunday, 9 AM–1 PM."},
+        {k:["fee","fees","cost","price","pricing"], a:"Demo pricing: foundation batches from ₹45,000/year, NEET/JEE long-term programs up to ₹85,000/year. (Sample data — connect your real fee sheet to show your actual current pricing.)"},
+        {k:["location","address","where"], a:"This demo institute is set at a sample address in Bengaluru — swap in your real location and this updates instantly."}
+      ],
+      fallback: "That's not in this demo's sample data yet — this is exactly the gap a real version fills. Connect your institute's actual documents and it'll answer anything about your business, not just these five questions."
+    },
+    salon: {
+      greeting: "Hi! I can answer questions about this salon's public info — try one below or type your own.",
+      suggested: ["What services do you offer?", "How much is a haircut?", "Do I need an appointment?", "What are your hours?"],
+      qa: [
+        {k:["service","services","offer","treatment","treatments"], a:"Haircuts, hair color, keratin treatments, facials, waxing, and bridal packages."},
+        {k:["haircut","cost","price","pricing","fee","much"], a:"Demo pricing: women's haircuts from ₹599, men's from ₹299. (Sample data — connect your real price list to show current rates.)"},
+        {k:["appointment","booking","book","walk"], a:"Walk-ins are welcome, but appointments are recommended for weekends and evenings."},
+        {k:["hour","hours","open","timing","timings"], a:"Open 10 AM–8 PM, Tuesday–Sunday (closed Mondays)."}
+      ],
+      fallback: "That's not in this demo's sample data yet — connect your salon's real price list and hours, and it'll answer anything a client asks, not just these."
+    },
+    gym: {
+      greeting: "Hi! I can answer questions about this gym's public info — try one below or type your own.",
+      suggested: ["What membership plans do you have?", "Do you offer personal training?", "What are your gym timings?", "How much is membership?"],
+      qa: [
+        {k:["membership","plan","plans"], a:"Monthly, quarterly, and annual memberships, plus a 3-day trial pass."},
+        {k:["personal","training","trainer","pt"], a:"Yes — 1:1 and small-group personal training sessions are available as an add-on."},
+        {k:["timing","timings","hours","open"], a:"Open 5:30 AM–10 PM daily, with staffed hours 6 AM–9 PM."},
+        {k:["cost","price","pricing","fee","much"], a:"Demo pricing: monthly plans start at ₹1,500. (Sample data — connect your real pricing to show current rates.)"}
+      ],
+      fallback: "That's not in this demo's sample data yet — connect your gym's real pricing and schedule, and it'll answer anything a member asks, not just these."
+    }
+  };
+
+  var currentNiche = 'coaching';
+  var logEl = document.getElementById('demoLog');
+  var chipsEl = document.getElementById('demoChips');
+  var inputEl = document.getElementById('demoInput');
+  var sendBtn = document.getElementById('demoSend');
+  var toggleEl = document.getElementById('demoToggle');
+
+  function addMessage(role, text){
+    var div = document.createElement('div');
+    div.className = 'msg ' + role;
+    div.textContent = text;
+    logEl.appendChild(div);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  function renderChips(){
+    chipsEl.innerHTML = '';
+    DEMOS[currentNiche].suggested.forEach(function(q){
+      var b = document.createElement('button');
+      b.className = 'chip-btn';
+      b.textContent = q;
+      b.addEventListener('click', function(){ handleAsk(q); });
+      chipsEl.appendChild(b);
+    });
+  }
+
+  function resetDemo(){
+    logEl.innerHTML = '';
+    addMessage('bot', DEMOS[currentNiche].greeting);
+    renderChips();
+  }
+
+  function handleAsk(text){
+    if(!text || !text.trim()) return;
+    addMessage('user', text);
+    var lower = text.toLowerCase();
+    var qa = DEMOS[currentNiche].qa;
+    var best = null, bestScore = 0;
+    qa.forEach(function(entry){
+      var score = 0;
+      entry.k.forEach(function(kw){ if(lower.indexOf(kw) !== -1) score++; });
+      if(score > bestScore){ bestScore = score; best = entry; }
+    });
+    var answer = best ? best.a : DEMOS[currentNiche].fallback;
+    setTimeout(function(){ addMessage('bot', answer); }, 300);
+    inputEl.value = '';
+  }
+
+  sendBtn.addEventListener('click', function(){ handleAsk(inputEl.value); });
+  inputEl.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ handleAsk(inputEl.value); } });
+  toggleEl.querySelectorAll('button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      toggleEl.querySelectorAll('button').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      currentNiche = btn.getAttribute('data-niche');
+      resetDemo();
+    });
+  });
+
+  // Deep-link support: index.html?niche=coaching / salon / gym auto-selects that tab
+  (function(){
+    var params = new URLSearchParams(window.location.search);
+    var wanted = params.get('niche');
+    if(wanted && DEMOS[wanted]){
+      currentNiche = wanted;
+      toggleEl.querySelectorAll('button').forEach(function(b){
+        b.classList.toggle('active', b.getAttribute('data-niche') === wanted);
+      });
+    }
+  })();
+
+  resetDemo();
+</script>
+</body>
+</html>
