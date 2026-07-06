@@ -232,6 +232,7 @@
           <div class="demo-title"><span class="demo-dot"></span> Live demo — sample data</div>
           <div class="demo-toggle" id="demoToggle">
             <button data-niche="coaching" class="active">Coaching</button>
+            <button data-niche="commerce">Commerce</button>
             <button data-niche="salon">Salon</button>
             <button data-niche="gym">Gym</button>
           </div>
@@ -303,29 +304,29 @@
       <div class="card">
         <span class="tag">Concept</span>
         <h3>Resume Screening AI</h3>
-        <p>Concept for uploading resumes and a job description to get back a ranked shortlist with skill gaps and a match score for each candidate. Not yet built.</p>
-        <p class="result">Concept — not yet built</p>
+        <p>Concept for uploading resumes and a job description to get back a ranked shortlist with skill gaps and a match score for each candidate.</p>
+        <p class="result">Concept</p>
         <div class="chips-row"><span class="chip">Python</span><span class="chip">OpenAI/Local LLM</span><span class="chip">Pandas</span></div>
       </div>
       <div class="card">
         <span class="tag">Concept</span>
         <h3>Sales Dashboard + AI Insights</h3>
-        <p>Concept for a Power BI dashboard that doesn't just show the drop — it writes the sentence explaining which region caused it. Not yet built.</p>
-        <p class="result">Concept — not yet built</p>
+        <p>Concept for a Power BI dashboard that doesn't just show the drop — it writes the sentence explaining which region caused it.</p>
+        <p class="result">Concept</p>
         <div class="chips-row"><span class="chip">Power BI</span><span class="chip">SQL</span><span class="chip">Python</span></div>
       </div>
       <div class="card">
         <span class="tag">Concept</span>
         <h3>Customer Support Chatbot</h3>
-        <p>Concept for a chatbot trained on a business's actual FAQ so it answers exactly the way staff would, day or night. Not yet built.</p>
-        <p class="result">Concept — not yet built</p>
+        <p>Concept for a chatbot trained on a business's actual FAQ so it answers exactly the way staff would, day or night.</p>
+        <p class="result">Concept</p>
         <div class="chips-row"><span class="chip">RAG</span><span class="chip">FAISS</span><span class="chip">Streamlit</span></div>
       </div>
       <div class="card">
         <span class="tag">Concept</span>
         <h3>Invoice Processing AI</h3>
-        <p>Concept for photographing or uploading an invoice so totals, GST, and dates land straight in a database and a live dashboard. Not yet built.</p>
-        <p class="result">Concept — not yet built</p>
+        <p>Concept for photographing or uploading an invoice so totals, GST, and dates land straight in a database and a live dashboard.</p>
+        <p class="result">Concept</p>
         <div class="chips-row"><span class="chip">OCR</span><span class="chip">Python</span><span class="chip">SQL</span></div>
       </div>
     </div>
@@ -388,6 +389,18 @@
         {k:["timing","timings","batch","batches","schedule","time"], a:"Weekday batches run 4–7 PM, weekend batches 9 AM–1 PM. Repeater/dropper batches run mornings, 7–11 AM."},
         {k:["weekend"], a:"Yes — weekend-only batches are available for students still in regular school, Saturday–Sunday, 9 AM–1 PM."},
         {k:["fee","fees","cost","price","pricing"], a:"Demo pricing: foundation batches from ₹45,000/year, NEET/JEE long-term programs up to ₹85,000/year. (Sample data — connect your real fee sheet to show your actual current pricing.)"},
+        {k:["location","address","where"], a:"This demo institute is set at a sample address in Bengaluru — swap in your real location and this updates instantly."}
+      ],
+      fallback: "That's not in this demo's sample data yet — this is exactly the gap a real version fills. Connect your institute's actual documents and it'll answer anything about your business, not just these five questions."
+    },
+    commerce: {
+      greeting: "Hi! I can answer questions about this commerce coaching institute's public info — try one below or type your own.",
+      suggested: ["What courses do you offer?", "Do you help with CLAT or IPMAT?", "What are your batch timings?", "What's the fee?"],
+      qa: [
+        {k:["course","courses","offer","program","programs","subject","subjects"], a:"We offer CLAT, IPMAT, and CA Foundation prep, plus commerce coaching for B.Com/BBA entrance exams and CBSE/ICSE grades 11–12."},
+        {k:["clat","ipmat","law","management"], a:"Yes — dedicated CLAT and IPMAT batches with weekly mock tests and personalized feedback."},
+        {k:["timing","timings","batch","batches","schedule","time"], a:"Weekday batches run 4–7 PM, weekend batches 9 AM–1 PM. CA Foundation batches run mornings, 7–10 AM."},
+        {k:["fee","fees","cost","price","pricing"], a:"Demo pricing: commerce/CBSE batches from ₹35,000/year, CLAT/IPMAT/CA Foundation long-term programs up to ₹60,000/year. (Sample data — connect your real fee sheet to show your actual current pricing.)"},
         {k:["location","address","where"], a:"This demo institute is set at a sample address in Bengaluru — swap in your real location and this updates instantly."}
       ],
       fallback: "That's not in this demo's sample data yet — this is exactly the gap a real version fills. Connect your institute's actual documents and it'll answer anything about your business, not just these five questions."
