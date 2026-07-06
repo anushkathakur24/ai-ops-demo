@@ -235,6 +235,7 @@
             <button data-niche="commerce">Commerce</button>
             <button data-niche="salon">Salon</button>
             <button data-niche="gym">Gym</button>
+            <button data-niche="shop">Instagram shop</button>
           </div>
         </div>
         <div class="demo-log" id="demoLog"></div>
@@ -426,6 +427,18 @@
         {k:["cost","price","pricing","fee","much"], a:"Demo pricing: monthly plans start at ₹1,500. (Sample data — connect your real pricing to show current rates.)"}
       ],
       fallback: "That's not in this demo's sample data yet — connect your gym's real pricing and schedule, and it'll answer anything a member asks, not just these."
+    },
+    shop: {
+      greeting: "Hi! I can answer questions about this Instagram shop's public info — try one below or type your own.",
+      suggested: ["What's the price?", "Can I customize it?", "How long for delivery?", "Do you do COD?"],
+      qa: [
+        {k:["price","cost","pricing","much","rate","rates"], a:"Demo pricing: starts at ₹450, custom/premium designs go up to ₹2,200 depending on size and detailing. (Sample data — connect your real price list to show current rates.)"},
+        {k:["customi","custom","personalis","personaliz","design"], a:"Yes — fully customizable on size, color, and design. Share a reference picture in DM and we'll quote it."},
+        {k:["deliver","delivery","shipping","ship","time","days"], a:"Ready in 3–5 days for standard orders, 7–10 days for fully custom pieces. Ships across India."},
+        {k:["cod","cash","payment","pay"], a:"COD available within Bengaluru; prepaid via UPI for orders outside the city."},
+        {k:["order","how to order","buy"], a:"DM us your requirement or pick from the catalog in our bio link — we'll confirm price and timeline before you pay."}
+      ],
+      fallback: "That's not in this demo's sample data yet — this is exactly the gap a real version fills. Connect your shop's actual price list and policies, and it answers every DM instantly instead of you typing the same reply all day."
     }
   };
 
